@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kalkulator Sederhana</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #f4f4f9;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      height: 100vh;
+    }
+    .calc {
+      background: white;
+      padding: 20px;
+      border-radius: 10px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.2);
+      text-align: center;
+    }
+    input {
+      width: 100px;
+      margin: 5px;
+      padding: 5px;
+      text-align: center;
+    }
+    button {
+      margin: 5px;
+      padding: 5px 15px;
+      cursor: pointer;
+    }
+    h2 {
+      color: #333;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="calc">
+    <h2>Kalkulator Sederhana</h2>
+    <input type="number" id="angka1" placeholder="Angka 1">
+    <input type="number" id="angka2" placeholder="Angka 2">
+    <br>
+    <button onclick="hitung('+')">Jumlah (+)</button>
+    <button onclick="hitung('-')">Kurang (-)</button>
+    <button onclick="hitung('*')">Kali (×)</button>
+    <button onclick="hitung('/')">Bagi (÷)</button>
+    <h3>Hasil: <span id="hasil">0</span></h3>
+  </div>
+
+  <script>
+    function hitung(operasi) {
+      let a = parseFloat(document.getElementById("angka1").value);
+      let b = parseFloat(document.getElementById("angka2").value);
+      let hasil = 0;
+
+      if (isNaN(a) || isNaN(b)) {
+        alert("Masukkan kedua angka terlebih dahulu!");
+        return;
+      }
+
+      switch (operasi) {
+        case '+': hasil = a + b; break;
+        case '-': hasil = a - b; break;
+        case '*': hasil = a * b; break;
+        case '/': hasil = b !== 0 ? a / b : "Tidak bisa dibagi 0"; break;
+      }
+
+      document.getElementById("hasil").innerText = hasil;
+    }
+  </script>
+
+</body>
+</html>

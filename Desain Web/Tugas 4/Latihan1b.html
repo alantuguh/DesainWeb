@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Latihan 1b - Media Query</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <style>
+
+        .logo-desktop {
+            display: none;
+        }
+
+        @media only screen and (min-width: 1025px) {
+            .logo-desktop {
+                display: block;
+                margin-left: auto;
+                margin-right: auto;
+                width: 200px;
+            }
+
+            body {
+                background-color: lightblue;
+            }
+        }
+
+        body {
+            text-align: center;
+            font-family: sans-serif;
+        }
+
+    </style>
+</head>
+<body>
+    <h1>Latihan Media Query</h1>
+    <p>Logo UNS di bawah ini hanya akan muncul jika lebar layar lebih dari 1024 piksel.</p>
+
+    <img src="C:\Users\lenovo\Downloads\Logo UNS.png" alt="Logo UNS" class="logo-desktop">
+
+</body>
+</html>

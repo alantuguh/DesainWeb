@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Latihan 2 - Jam Digital START/STOP</title>
+    
+    <script src="https://code.jquery.com/jquery-3.5.1.min.js"></script>
+    
+    <style>
+        body { 
+            font-family: Arial, sans-serif; 
+            text-align: center; 
+            margin-top: 50px; 
+        }
+        #tampilanJam { 
+            font-size: 3rem; 
+            font-weight: bold; 
+            margin: 20px; 
+            font-family: 'Courier New', Courier, monospace;
+        }
+        #tombolStartStop { 
+            font-size: 1.2rem; 
+            padding: 10px 20px; 
+        }
+    </style>
+</head>
+<body>
+
+    <h2>Rabu, 5 November 2025</h2>
+
+    <div id="tampilanJam">00:00:00</div>
+    
+    <button id="tombolStartStop">START</button>
+
+    <script type="text/javascript">
+        $(document).ready(function(){
+            
+            var jamInterval;
+            var sedangBerjalan = false;
+
+            function padZero(angka) {
+                return (angka < 10) ? "0" + angka : angka;
+            }
+
+            function updateJam() {
+                var d = new Date();
+                var jam = padZero(d.getHours());
+                var menit = padZero(d.getMinutes());
+                var detik = padZero(d.getSeconds());
+                $("#tampilanJam").html(jam + ":" + menit + ":" + detik);
+            }
+            $("#tombolStartStop").click(function(){
+                
+                if (sedangBerjalan) {
+                    clearInterval(jamInterval);
+                    $(this).text("START");
+                    sedangBerjalan = false;
+                } else {
+                    updateJam(); 
+                    jamInterval = setInterval(updateJam, 1000);    
+                    $(this).text("STOP");
+                    sedangBerjalan = true;
+                }
+            });
+        });
+    </script>
+
+</body>
+</html>

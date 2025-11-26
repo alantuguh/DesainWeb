@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Web Storage</title>
+    <link rel="stylesheet" href="Latihan2.css">
+</head>
+<body>
+    
+    <div class="tulisan">
+        <h1>Universitas Sebelas Maret</h1>
+        <h2>Pendidikan Teknik Informatika dan Komputer</h2>
+    </div>
+
+    <div class="label">
+        <h3>Dark Mode</h3>
+        <label class="switch">
+            <input type="checkbox" id="theme-switch">
+            <span class="slider"></span>
+        </label>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+
+            const themeSwitch = document.getElementById('theme-switch');
+            const body = document.body;
+
+            const temaKey = 'tema-mode';
+
+            function terapkanTema(tema) {
+                if (tema === 'dark') {
+                    body.classList.add('dark-mode');
+                    themeSwitch.checked = true;
+                } else {
+                    body.classList.remove('dark-mode');
+                    themeSwitch.checked = false;
+                }
+            }
+
+            themeSwitch.addEventListener('change', (event) => {
+                if (event.target.checked) {
+                    localStorage.setItem(temaKey, 'dark');
+                    terapkanTema('dark');
+                } else {
+                    localStorage.setItem(temaKey, 'light');
+                    terapkanTema('light');
+                }
+            });
+
+            const temaTersimpan = localStorage.getItem(temaKey);
+
+            if (temaTersimpan) {
+                terapkanTema(temaTersimpan);
+            } else {
+                terapkanTema('light');
+            }
+
+        });
+    </script>
+</body>
+</html>
